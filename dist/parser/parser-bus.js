@@ -138,7 +138,10 @@ export function parseBusFromSiri(lineDatas, exclude_lines, exclude_lines_ref, in
     // --- Départ ---------------------------------------------------
     const expected = new Date(call.ExpectedDepartureTime);
     const minutes = Math.floor((expected - Date.now()) / 60000);
-    const hour = expected.toISOString().substring(11, 16);
+    const hour = expected.toLocaleTimeString("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const state = detectState(call, minutes);
 
     // --- Groupement ----------------------------------------------
