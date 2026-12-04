@@ -137,6 +137,7 @@ Sélectionnez l’entité contenant les données **Siri**.
 - Délai maximum (minutes)
 - Afficher l’heure au lieu du délai
   - Option : conserver le délai pour X départs
+- Afficher le délai ET l’heure de départ (côte à côte, ex : `12 min · 14:32`)
 - Afficher le quai
 - Grouper les destinations
   - Libellé personnalisé possible
@@ -176,8 +177,22 @@ Vous pouvez sélectionner **une ou plusieurs entités** contenant `disruptions`.
 - BUS : afficher “à l’approche / à l’arrêt”
 - BUS : afficher 3 départs
 - RER : afficher les bus de remplacement
+- Noms personnalisés des destinations (`destination_aliases`)
 - Gestion des transports supprimés ou retardés
 <img src="https://raw.githubusercontent.com/yyrkoon94/lovelace-idf-mobilite/master/cancel_and_three.png" width="400">
+
+### Noms personnalisés des destinations (`destination_aliases`)
+
+Option **globale**, valable pour les deux arrêts : elle remplace uniquement le texte affiché de la destination (la détection des icônes reste basée sur le nom officiel).
+Une règle par ligne, au format `Nom officiel = Nom court` :
+
+```text
+Gare de Lyon = Lyon
+Marne-la-Vallée Chessy = Disney
+```
+
+Les balises éventuelles (`<RER>`, `<METRO>`…) et la casse sont ignorées : `Gare de Lyon` suffit pour reconnaître `Gare de Lyon<RER>`. Les suffixes de mode ajoutés par l’API (`Rer`, `Metro`, `Tramway`, `- Gare Tgv`) sont ignorés eux aussi.
+
 ---
 
 ## 🟪 6. Aide à la configuration

@@ -1,5 +1,6 @@
 // render-bus.js
 import { html } from "https://unpkg.com/lit-element@2.0.1/lit-element.js?module";
+import { lookupDestinationAlias } from "../parser/parser-utils.js";
 
 export function renderBUS(model, config, imagesUrl, secondEntity = false) {
   return html`
@@ -172,6 +173,8 @@ function formatDestinationLabel(raw, imagesUrl, config) {
     // On travaille sur la chaîne brute (avec éventuels tags)
     const name = raw || "";
     const wallSuffix = config.wall_panel ? "_white" : "";
+    // Alias éventuel : ne remplace que le texte affiché, pas la détection d'icône
+    const alias = lookupDestinationAlias(name, config);
 
     // Cas 1 : "<RER>"
   if (name.indexOf("<RER>") > 0) {
@@ -186,7 +189,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
       : before;
 
     return html`
-        <div class="destination-name"><span class="destination-scroll">${label}</span></div>
+        <div class="destination-name"><span class="destination-scroll">${alias || label}</span></div>
         <div class="destination-img">
             <img src="${imagesUrl}rer${wallSuffix}.png"
                  class="destination-image">
@@ -202,7 +205,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
         const label = name.substring(0, name.lastIndexOf(" Rer"));
 
         return html`
-            <div class="destination-name"><span class="destination-scroll">${label}</span></div>
+            <div class="destination-name"><span class="destination-scroll">${alias || label}</span></div>
             <div class="destination-img">
                 <img src="${imagesUrl}rer${wallSuffix}.png"
                     class="destination-image">
@@ -223,7 +226,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
             : before;
 
         return html`
-            <div class="destination-name"><span class="destination-scroll">${label}</span></div>
+            <div class="destination-name"><span class="destination-scroll">${alias || label}</span></div>
             <div class="destination-img">
                 <img src="${imagesUrl}metro${wallSuffix}.png"
                     class="destination-image">
@@ -239,7 +242,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
         const label = name.substring(0, name.indexOf(" Metro"));
 
         return html`
-            <div class="destination-name"><span class="destination-scroll">${label}</span></div>
+            <div class="destination-name"><span class="destination-scroll">${alias || label}</span></div>
             <div class="destination-img">
                 <img src="${imagesUrl}metro${wallSuffix}.png"
                     class="destination-image">
@@ -260,7 +263,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
             : before;
 
         return html`
-            <div class="destination-name"><span class="destination-scroll">${label}</span></div>
+            <div class="destination-name"><span class="destination-scroll">${alias || label}</span></div>
             <div class="destination-img">
                 <img src="${imagesUrl}tram${wallSuffix}.png"
                     class="destination-image">
@@ -284,7 +287,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
             : before;
 
         return html`
-            <div class="destination-name"><span class="destination-scroll">${label}</span></div>
+            <div class="destination-name"><span class="destination-scroll">${alias || label}</span></div>
             <div class="destination-img">
                 <img src="${imagesUrl}tgv${wallSuffix}.png"
                     class="destination-image">
@@ -298,7 +301,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
     // Cas 7 : "Gare"
     if (name.startsWith("Gare") > 0) {
         return html`
-            <div class="destination-name"><span class="destination-scroll">${name}</span></div>
+            <div class="destination-name"><span class="destination-scroll">${alias || name}</span></div>
             <div class="destination-img">
                 <img src="${imagesUrl}train${wallSuffix}.png"
                     class="destination-image">
@@ -308,7 +311,7 @@ function formatDestinationLabel(raw, imagesUrl, config) {
 
     // Cas par défaut
     return html`<div class="destination-name">
-      <span class="destination-scroll">${name}</span>
+      <span class="destination-scroll">${alias || name}</span>
     </div>`;
 }
 

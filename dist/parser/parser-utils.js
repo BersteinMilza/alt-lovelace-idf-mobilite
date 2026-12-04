@@ -126,3 +126,69 @@ export function reformatString(str) {
     })
     .join(" ");
 }
+
+// ------------------------------------------------------------
+// Alias des destinations (option globale destination_aliases)
+// ------------------------------------------------------------
+let aliasCacheRaw = null;
+let aliasCacheMap = new Map();
+
+export function lookupDestinationAlias(rawName, config) {
+  const rawAliases = config?.destination_aliases || "";
+  if (!rawAliases) return null;
+
+  // Le cache évite de re-parser la configuration à chaque rendu
+  if (rawAliases !== aliasCacheRaw) {
+    aliasCacheMap = parseDestinationAliases(rawAliases);
+    aliasCacheRaw = rawAliases;
+  }
+
+  const key = normalizeAliasKey(rawName);
+  if (!key) return null;
+
+  if (aliasCacheMap.has(key)) return aliasCacheMap.get(key);
+
+  // Repli : le libellé affiché est débarrassé de son suffixe de mode
+  // ("… Rer", "… Metro", "… Tramway", "… - Gare Tgv"), donc on accepte
+  // aussi la règle écrite sans ce suffixe.
+  const stripped = stripTransportSuffix(key);
+  if (stripped && aliasCacheMap.has(stripped)) return aliasCacheMap.get(stripped);
+
+  return null;
+}
+
+// Retire le suffixe de mode de transport ajouté par l'API à certaines destinations
+function stripTransportSuffix(key) {
+  return key
+    .replace(/\s*-\s*gare\s+tgv$/, "")
+    .replace(/\s+(rer|metro|métro|tramway|tram|tgv)$/, "")
+    .trim();
+}
+
+// Une règle par ligne : "Nom officiel = Alias" (séparateur = premier "=")
+function parseDestinationAliases(rawAliases) {
+  const aliases = new Map();
+
+  rawAliases.split(/\r?\n/).forEach((line) => {
+    const separator = line.indexOf("=");
+    if (separator < 0) return;
+
+    const key = normalizeAliasKey(line.substring(0, separator));
+    const alias = line.substring(separator + 1).trim();
+
+    if (!key || !alias) return;
+
+    aliases.set(key, alias);
+  });
+
+  return aliases;
+}
+
+// Clé de comparaison : sans balises <TAG>, espaces compactés, minuscules
+function normalizeAliasKey(name) {
+  return (name || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}

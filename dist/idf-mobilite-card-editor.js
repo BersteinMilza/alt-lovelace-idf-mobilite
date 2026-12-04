@@ -92,6 +92,9 @@ get _messages() {
   get _show_hour_departure_first_line() { return this._config.show_hour_departure_first_line || false; }
   get _show_hour_departure_second_line() { return this._config.show_hour_departure_second_line || false; }
 
+  get _show_hour_departure_both_first_line() { return this._config.show_hour_departure_both_first_line || false; }
+  get _show_hour_departure_both_second_line() { return this._config.show_hour_departure_both_second_line || false; }
+
   get _show_hour_departure_index_first_line() { return this._config.show_hour_departure_index_first_line || ""; }
   get _show_hour_departure_index_second_line() { return this._config.show_hour_departure_index_second_line || ""; }
 
@@ -105,6 +108,7 @@ get _messages() {
   get _group_destination_name_second_line() { return this._config.group_destination_name_second_line || ""; }
 
   get _destination_scroll() { return this._config.destination_scroll || false; }
+  get _destination_aliases() { return this._config.destination_aliases || ""; }
 
   get _enable_message_carousel() { return this._config.enable_message_carousel || false; }
  get _max_tabs() { return this._config.max_tabs ?? 3; }
@@ -447,6 +451,13 @@ get _messages() {
           this._destination_scroll
         )}
       <br/>
+      <div class="alias-field">
+        <label>Noms personnalisés des destinations (une ligne par règle : Nom officiel = Nom court)</label>
+        <textarea class="alias-textarea"
+                  .value=${this._destination_aliases}
+                  .configValue=${"destination_aliases"}
+                  @input=${this._valueChanged}></textarea>
+      </div>
       ${this._lineType === "BUS" ? html`
         ${this._renderSwitch(
           "Afficher 'à l'approche/à l'arrêt'",
@@ -512,6 +523,12 @@ get _messages() {
         ></ha-input>
       ` : ""}
       ${this._renderSwitch(
+        "Afficher le délai ET l'heure de départ",
+        "show_hour_departure_both_first_line",
+        this._show_hour_departure_both_first_line
+      )}
+      <br/>
+      ${this._renderSwitch(
         "Afficher le quai de départ",
         "show_departure_platform_first_line",
         this._show_departure_platform_first_line
@@ -568,6 +585,12 @@ get _messages() {
           @input=${this._valueChanged}
         ></ha-input>
       ` : ""}
+      ${this._renderSwitch(
+        "Afficher le délai ET l'heure de départ",
+        "show_hour_departure_both_second_line",
+        this._show_hour_departure_both_second_line
+      )}
+      <br/>
       ${this._renderSwitch(
         "Afficher le quai de départ",
         "show_departure_platform_second_line",
@@ -779,6 +802,40 @@ get _messages() {
 
       .switch-row ha-switch {
         margin: 0;
+      }
+
+      /* ------------------------------
+         CHAMP ALIAS DESTINATIONS
+      ------------------------------ */
+      .alias-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 16px;
+      }
+
+      .alias-field label {
+        color: var(--secondary-text-color, #6c6c75);
+        font-size: 0.9rem;
+      }
+
+      .alias-textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 12px;
+        border-radius: 4px;
+        border: 1px solid var(--ha-select-border);
+        background-color: var(--ha-select-background);
+        color: var(--ha-select-text);
+        min-height: 72px;
+        font: inherit;
+        resize: vertical;
+        outline: none;
+      }
+
+      .alias-textarea:focus {
+        border-color: var(--primary-color, #03a9f4);
+        box-shadow: 0 0 0 1px rgba(3, 169, 244, 0.3);
       }
     `;
   }

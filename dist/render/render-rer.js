@@ -1,5 +1,6 @@
 // render-rer.js
 import { html } from "https://unpkg.com/lit-element@2.0.1/lit-element.js?module";
+import { lookupDestinationAlias } from "../parser/parser-utils.js";
 
 export function renderRER(model, config, imagesUrl, second_entity = false) {
   return html`
@@ -243,6 +244,21 @@ function renderRerDeparture(nextDeparture, nextDepartureHour, state, lineCount, 
   }
 
   // --- 6) Cas normal : minutes / heures ---
+  const showBothFlag = second_ligne
+    ? config.show_hour_departure_both_second_line
+    : config.show_hour_departure_both_first_line;
+
+  // --- 6a) Délai ET heure de départ, côte à côte ---
+  if (showBothFlag) {
+    return html`
+      <div class="rer-line-departure-both">
+        <div class="rer-line-departure-both-value">${nextDeparture}</div>
+        <div class="rer-line-departure-both-minute">min</div>
+        <div class="rer-line-departure-both-hour">${nextDepartureHour}</div>
+      </div>
+    `;
+  }
+
   const showHourFlag = second_ligne
     ? config.show_hour_departure_second_line
     : config.show_hour_departure_first_line;
@@ -350,9 +366,12 @@ function renderRerDepartureOld(nextDeparture, nextDepartureHour, nextArrival, li
    DESTINATION LABEL
 ------------------------------------------------------------- */
 function formatDestinationLabel(name, imagesUrl, config) {
+  // Alias éventuel : ne remplace que le texte affiché, pas la détection d'icône
+  const alias = lookupDestinationAlias(name, config);
+
   if (name.startsWith("Gare d")) {
     return html`
-      <div class="destination-name"><span class="destination-scroll">${name.substring(7).trim()}</span></div>
+      <div class="destination-name"><span class="destination-scroll">${alias || name.substring(7).trim()}</span></div>
       <div class="destination-img">
         <img src="${imagesUrl}train${config.wall_panel ? "_white" : ""}.png"
              class="destination-image">
@@ -362,7 +381,7 @@ function formatDestinationLabel(name, imagesUrl, config) {
 
   if (name.endsWith("Chessy")) {
     return html`
-      <div class="destination-name"><span class="destination-scroll">${name}</span></div>
+      <div class="destination-name"><span class="destination-scroll">${alias || name}</span></div>
       <div class="destination-img">
         <img src="${imagesUrl}mickey${config.wall_panel ? "_white" : ""}.png"
              class="destination-image">
@@ -372,7 +391,7 @@ function formatDestinationLabel(name, imagesUrl, config) {
 
   if (name.endsWith("Gare Tgv")) {
     return html`
-      <div class="destination-name"><span class="destination-scroll">${name}</span></div>
+      <div class="destination-name"><span class="destination-scroll">${alias || name}</span></div>
       <div class="destination-img">
         <img src="${imagesUrl}tgv${config.wall_panel ? "_white" : ""}.png"
              class="destination-image">
@@ -380,5 +399,5 @@ function formatDestinationLabel(name, imagesUrl, config) {
     `;
   }
 
-  return html`<div class="destination-name"><span class="destination-scroll">${name}</span></div>`;
+  return html`<div class="destination-name"><span class="destination-scroll">${alias || name}</span></div>`;
 }

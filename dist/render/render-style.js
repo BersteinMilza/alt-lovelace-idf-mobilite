@@ -492,6 +492,36 @@ export const IDFMobiliteStyles = css`
     font-size: 8px;
     margin-top: -8px;
 }
+.rer-line-departure-both {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    background: #000000;
+    color: #FFCC33;
+    min-width: 35px;
+}
+.rer-line-departure-both-value {
+    display: flex;
+    align-self: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+.rer-line-departure-both-minute {
+    display: flex;
+    align-self: center;
+    font-size: 8px;
+}
+.rer-line-departure-both-hour {
+    display: flex;
+    align-self: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+.rer-line-departure-both-hour::before {
+    content: "· ";
+}
 .rer-line-departure-message {
     display: flex;
     align-self: center;
