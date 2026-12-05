@@ -1,3 +1,32 @@
+# 📝 Release Note — v1.1.1 — Correctifs
+
+## 🐛 Corrections
+
+### Carte vide si `lineType` absent de la configuration
+La carte ne rendait aucun contenu tant que `lineType` n’était pas présent dans la
+configuration YAML. L’éditeur graphique affichait pourtant **RER/SNCF** par défaut :
+le sélecteur retombait sur `"RER"` à l’affichage, sans jamais écrire la valeur dans
+la configuration (un `<select>` renseigné par code ne déclenche pas `change`).
+
+Résultat : une carte enregistrée depuis l’éditeur sans avoir touché au sélecteur
+restait désespérément vide (simple coquille `ha-card`).
+
+- la carte applique désormais `lineType: "RER"` par défaut ;
+- l’éditeur enregistre la valeur dès l’ouverture, pour rester cohérent avec
+  l’option affichée.
+
+### Hauteur de carte absurde
+`getCardSize()` renvoyait `config.entity.length + 1` (héritage de l’ancien schéma
+`entities` en tableau), soit ~45 lignes pour un `entity_id` long. La carte réserve
+désormais une hauteur fixe de 3.
+
+### Journal de version
+La version n’est plus journalisée dans `static get properties()` (appelé à chaque
+accès aux propriétés) mais une seule fois, au montage de la carte. Elle est
+désormais centralisée dans la constante `CARD_VERSION`.
+
+---
+
 # 📝 Release Note — v1.0.0 — Nouvelle version majeure de la carte IDF Mobilité
 
 ## 🚀 Nouveautés majeures

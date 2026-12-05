@@ -13,9 +13,12 @@ import { renderRER } from "./render/render-rer.js";
 import { renderMessages } from "./render/render-message.js";
 import { IDFMobiliteStyles } from "./render/render-style.js";
 
+// Version affichée dans la console : premier point de contrôle en cas de debug
+// (comparer avec la version annoncée par HACS)
+const CARD_VERSION = "1.1.1";
+
 class IDFMobiliteCard extends LitElement {
     static get properties() {
-        console.log("%c Lovelace - IDF Mobilité  %c 1.1.0", "color: #FFFFFF; background: #5D0878; font-weight: 700;", "color: #fdd835; background: #212121; font-weight: 700;")
         return {
             hass: {},
             config: {},
@@ -26,6 +29,13 @@ class IDFMobiliteCard extends LitElement {
     constructor() {
         super();
         this._carouselIndex = 0;
+        // Journalisé une seule fois, au montage de la carte. Avant, l'appel était
+        // dans static get properties(), donc exécuté à chaque accès aux propriétés.
+        console.log(
+            `%c Lovelace - IDF Mobilité  %c ${CARD_VERSION}`,
+            "color: #FFFFFF; background: #5D0878; font-weight: 700;",
+            "color: #fdd835; background: #212121; font-weight: 700;"
+        );
     }
 
 
@@ -416,14 +426,19 @@ class IDFMobiliteCard extends LitElement {
         }
         this.config = {
             maxTabs: config.max_tabs ?? 3,
-            ...config
+            ...config,
+            // Défaut indispensable : sans lineType, render() n'affiche ni RER ni BUS
+            // (configs enregistrées par l'éditeur sans avoir touché au sélecteur)
+            lineType: config.lineType ?? "RER",
         };
     }
 
     // The height of your card. Home Assistant uses this to automatically
     // distribute all cards over the available columns.
     getCardSize() {
-        return this.config.entity.length + 1;
+        // Taille fixe : l'ancien calcul (entity.length + 1) donnait ~45 pour un
+        // entity_id long, ce qui réservait une hauteur absurde dans le dashboard
+        return 3;
     }
 
     static async getConfigElement() {

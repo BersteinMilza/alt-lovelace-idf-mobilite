@@ -36,7 +36,10 @@ class IDFMobiliteCardEditor extends LitElement {
   }
 
   setConfig(config) {
-    this._config = { ...config };
+    // Backfill silencieux : le sélecteur affichait "RER/SNCF" par défaut alors
+    // que la config ne contenait pas lineType → la carte restait vide.
+    // Pas de fireEvent ici (évite une boucle de config-changed dans l'éditeur).
+    this._config = { ...config, lineType: config.lineType ?? "RER" };
   }
 
   showPage(pageName) {
