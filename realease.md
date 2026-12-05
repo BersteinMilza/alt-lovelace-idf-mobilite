@@ -1,3 +1,18 @@
+# 📝 Release Note — v1.1.2 — Lisibilité de l’heure de départ
+
+## ✨ Améliorations
+
+### Heure de départ agrandie en mode « délai + heure »
+En mode côte à côte (`show_hour_departure_both_*`), l’heure de départ était
+rendue en 11 px alors que le délai restait en 18 px : la ligne se lisait mal,
+surtout sur un écran de mur ou à distance.
+
+- `.rer-line-departure-both-hour` passe de 11 px à **18 px**, comme le délai ;
+- ajout de `white-space: nowrap` pour éviter tout retour à la ligne sur les
+  cartes étroites.
+
+---
+
 # 📝 Release Note — v1.1.1 — Correctifs
 
 ## 🐛 Corrections

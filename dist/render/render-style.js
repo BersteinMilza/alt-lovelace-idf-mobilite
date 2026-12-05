@@ -516,8 +516,9 @@ export const IDFMobiliteStyles = css`
 .rer-line-departure-both-hour {
     display: flex;
     align-self: center;
-    font-size: 11px;
+    font-size: 18px;
     font-weight: bold;
+    white-space: nowrap;
 }
 .rer-line-departure-both-hour::before {
     content: "· ";

@@ -15,7 +15,7 @@ import { IDFMobiliteStyles } from "./render/render-style.js";
 
 // Version affichée dans la console : premier point de contrôle en cas de debug
 // (comparer avec la version annoncée par HACS)
-const CARD_VERSION = "1.1.1";
+const CARD_VERSION = "1.1.2";
 
 class IDFMobiliteCard extends LitElement {
     static get properties() {
